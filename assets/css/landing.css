@@ -1508,11 +1508,21 @@ html:has(.sa-site) {
 .sa-cta {
     position: relative;
     overflow: hidden;
-    /* Faixa de marca sempre escura: tokens locais independentes do tema. */
-    --text: #e8e6e3;
-    --muted: #a8a5a0;
-    --heading: #fff;
-    --border: rgba(255, 255, 255, .08);
+    /* Tokens próprios do CTA: acompanham o tema sem perder contraste. */
+    --cta-text: #e8e6e3;
+    --cta-muted: #a8a5a0;
+    --cta-heading: #fff;
+    --cta-border: rgba(255, 255, 255, .08);
+    --cta-bg: linear-gradient(135deg, #141214 0%, #1f1a1d 60%, #3a1218 100%);
+    --cta-chip-bg: rgba(255, 255, 255, .06);
+    --cta-chip-text: #ff8fa3;
+    --cta-accent: #ff6b8a;
+    --cta-orb: rgba(96, 25, 44, .55);
+    --cta-glow: rgba(255, 107, 138, .14);
+    --text: var(--cta-text);
+    --muted: var(--cta-muted);
+    --heading: var(--cta-heading);
+    --border: var(--cta-border);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1523,8 +1533,8 @@ html:has(.sa-site) {
     max-width: 700px;
     margin: 0 auto;
     border-radius: 1.5rem;
-    background: linear-gradient(135deg, #141214 0%, #1f1a1d 60%, #3a1218 100%);
-    border: 1px solid var(--border);
+    background: var(--cta-bg);
+    border: 1px solid var(--cta-border);
     box-shadow: var(--shadow);
     text-align: center;
     transition: opacity .8s ease, transform .8s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
@@ -1539,7 +1549,7 @@ html:has(.sa-site) {
     width: 340px;
     height: 340px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(96, 25, 44, .55), transparent 70%);
+    background: radial-gradient(circle, var(--cta-orb), transparent 70%);
     filter: blur(50px);
     animation: sa-float 9s ease-in-out infinite;
     pointer-events: none;
@@ -1550,7 +1560,7 @@ html:has(.sa-site) {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 107, 138, .14), transparent 45%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--cta-glow), transparent 45%);
     opacity: 0;
     transition: opacity .3s;
     pointer-events: none;
@@ -1570,11 +1580,11 @@ html:has(.sa-site) {
     font-size: 1.75rem;
     font-weight: 800;
     margin: .25rem 0 .5rem;
-    color: #fff;
+    color: var(--cta-heading);
 }
 
 .sa-cta__text {
-    color: var(--muted);
+    color: var(--cta-muted);
     max-width: 100%;
     margin: 0;
     line-height: 1.6;
@@ -1613,18 +1623,18 @@ html:has(.sa-site) {
     gap: .45rem;
     padding: .35rem .85rem;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--text) 6%, transparent);
+    border: 1px solid var(--cta-border);
+    background: var(--cta-chip-bg);
     font-size: .78rem;
     font-weight: 600;
     letter-spacing: .02em;
-    color: var(--wine-text);
+    color: var(--cta-chip-text);
 }
 
 .sa-cta__chips svg {
     width: .9rem;
     height: .9rem;
-    color: var(--accent);
+    color: var(--cta-accent);
 }
 
 /* Reveal ao scroll do CTA (site.js). */
@@ -1668,6 +1678,116 @@ html:has(.sa-site) {
     .sa-cta__actions .sa-btn {
         width: 100%;
     }
+}
+
+/* --- Detalhe de serviço ------------------------------------ */
+.sa-servico__article {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.sa-servico__block + .sa-servico__block {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+.sa-servico__heading {
+    margin: 0 0 .85rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--heading);
+}
+
+.sa-servico__block p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.sa-servico__block ul,
+.sa-servico__block ol {
+    display: grid;
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sa-servico__block li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--muted);
+}
+
+.sa-servico__block ul li::before {
+    content: '';
+    position: absolute;
+    top: .55rem;
+    left: 0;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.sa-servico__block ol {
+    counter-reset: sa-step;
+}
+
+.sa-servico__block ol li {
+    counter-increment: sa-step;
+    padding-left: 2.4rem;
+}
+
+.sa-servico__block ol li::before {
+    content: counter(sa-step);
+    position: absolute;
+    top: .05rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--wine-text);
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.sa-servico__block strong {
+    color: var(--heading);
+    font-weight: 700;
+}
+
+.sa-servico__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .45rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.sa-servico__meta-item strong {
+    color: var(--heading);
+    font-weight: 700;
+}
+
+@media (max-width: 575px) {
+    .sa-servico__article { padding: 1.35rem 1.1rem; }
+    .sa-servico__block + .sa-servico__block { margin-top: 1.5rem; padding-top: 1.5rem; }
+    .sa-servico__heading { font-size: 1.05rem; }
 }
 
 /* --- Footer ------------------------------------------------ */
@@ -1939,6 +2059,28 @@ html:has(.sa-site) {
     border-radius: 999px;
     font-weight: 600;
     padding-inline: 1.25rem;
+}
+
+/* `.sa-site a { color: inherit }` tem mais especificidade que .btn; estes
+   reforços garantem o contraste dos botões Bootstrap nos dois temas. */
+.sa-site .btn-sasolucoes,
+.sa-site .btn-sasolucoes:focus {
+    color: #fff;
+}
+
+.sa-site .btn-sasolucoes:hover,
+.sa-site .btn-sasolucoes:active {
+    color: #fff;
+}
+
+.sa-site .btn-outline-sasolucoes,
+.sa-site .btn-outline-sasolucoes:focus {
+    color: var(--wine-text);
+}
+
+.sa-site .btn-outline-sasolucoes:hover,
+.sa-site .btn-outline-sasolucoes:active {
+    color: #fff;
 }
 
 .sa-site .btn-outline-sasolucoes {
@@ -3775,6 +3917,20 @@ html:has(.sa-site) {
     --bs-link-hover-color-rgb: 69, 18, 31;
     --bs-link-hover-color: #45121f;
     color-scheme: light;
+}
+
+/* O CTA acompanha o tema: no claro fica uma faixa suave com tinta vinho. */
+[data-bs-theme="light"] .sa-cta {
+    --cta-text: #1f1f21;
+    --cta-muted: #5c5b58;
+    --cta-heading: #161618;
+    --cta-border: rgba(31, 31, 33, .1);
+    --cta-bg: linear-gradient(135deg, #ffffff 0%, #fdf7f8 55%, #f6e9ed 100%);
+    --cta-chip-bg: rgba(96, 25, 44, .06);
+    --cta-chip-text: #60192c;
+    --cta-accent: #b03a56;
+    --cta-orb: rgba(96, 25, 44, .12);
+    --cta-glow: rgba(176, 58, 86, .08);
 }
 
 /* Fundo decorativo: névoa vinho suave sobre fundo claro. */
