@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="{{BASE}}">
+    <script>
+        // Aplica o tema guardado antes do primeiro paint (sem flash).
+        // Ordem: cookie (SSR) -> localStorage -> preferência do sistema.
+        (function () {
+            try {
+                var cookie = document.cookie.match(/(?:^|;\s*)sa-theme=(light|dark)/);
+                var theme = cookie ? cookie[1] : localStorage.getItem('sa-theme');
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                        ? 'light'
+                        : 'dark';
+                }
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+            } catch (e) { /* sem JS/cookies, fica o tema escuro por omissão */ }
+        })();
+    </script>
+    
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="SASolucoes.Web.styles.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <title>Criação de website profissional — S&A Soluções Informáticas</title><meta name="description" content="Website responsivo, rápido e fácil de atualizar." /><link rel="canonical" href="{{SITE_URL}}servicos/criacao-de-website-profissional" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="S&A Soluções Informáticas">
+    <meta property="og:title" content="Criação de website profissional — S&amp;A Soluções Informáticas" />
+    <meta property="og:url" content="{{SITE_URL}}servicos/criacao-de-website-profissional" />
+    <meta property="og:locale" content="pt_PT"><meta property="og:description" content="Website responsivo, rápido e fácil de atualizar." /></head>
+
+<body>
+
+<div class="sa-site"><a class="sa-skip" href="#conteudo">Saltar para o conteúdo principal</a>
+    <div class="sa-bg-mesh" aria-hidden="true"></div>
+    <canvas id="sa-bg-canvas" aria-hidden="true"></canvas>
+
+    <header><nav class="sa-nav" aria-label="Navegação principal"><div class="sa-container sa-nav__inner"><a class="sa-brand" href="{{BASE}}"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="160" height="36" /></a>
+
+            <button class="sa-nav__toggle" type="button" aria-expanded="false" aria-controls="sa-nav-links" aria-label="Abrir menu de navegação"><span></span>
+                <span></span>
+                <span></span></button>
+
+            <div class="sa-nav__links" id="sa-nav-links"><a href="{{BASE}}" class="sa-nav__link">Início</a>
+                <a href="{{BASE}}servicos" class="sa-nav__link active" aria-current="page">Serviços</a>
+                
+                <a href="{{BASE}}historia" class="sa-nav__link">História</a>
+                <a href="{{BASE}}faq" class="sa-nav__link">FAQ</a>
+                <a href="{{BASE}}contactos" class="sa-nav__link">Contactos</a>
+
+                <button type="button" class="sa-theme-toggle" data-theme-toggle aria-label="Alternar entre tema claro e escuro" aria-pressed="false" title="Alternar tema"><svg class="sa-theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="sa-theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button><a class="sa-btn sa-btn-primary sa-btn-sm" href="mailto:{{CONTACT_EMAIL}}?subject=Pedido%20de%20servi%C3%A7o">Pedir este serviço</a></div></div></nav></header>
+
+    <main id="conteudo"><div class="sa-site"><section class="sa-section" aria-labelledby="servico-detalhe-titulo"><div class="sa-container"><nav aria-label="Caminho de navegação" class="mb-3"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{BASE}}">Início</a></li>
+                        <li class="breadcrumb-item"><a href="{{BASE}}servicos">Serviços</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Criação de website profissional</li></ol></nav>
+
+                <header class="sa-section__head" data-reveal><span class="sa-eyebrow"><span class="sa-eyebrow__dot" aria-hidden="true"></span>
+                        Presença Web</span>
+                    <h1 id="servico-detalhe-titulo" class="sa-section__title">Criação de website profissional</h1><p class="sa-section__lead">Website responsivo, rápido e fácil de atualizar.</p><div class="sa-servico__meta" data-reveal style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;"><span class="sa-servico__meta-item"><strong>Preço indicativo:</strong>
+                            Desde 450 €</span></div></header></div></section><section class="sa-section sa-section--alt" aria-labelledby="servico-sec-0"><div class="sa-container"><div class="sa-section__head" data-reveal style="max-width: none; margin-bottom: 1.5rem;"><h2 id="servico-sec-0" class="sa-section__title">O que inclui</h2></div>
+                    <div class="sa-servico__conteudo" data-reveal><p>Planeamento, design responsivo, criação de páginas essenciais e otimização básica para motores de busca. Inclui formação breve para atualização de conteúdo.</p></div></div></section><section class="sa-section" aria-labelledby="servicos-relacionados-titulo"><div class="sa-container"><header class="sa-section__head" data-reveal><h2 id="servicos-relacionados-titulo" class="sa-section__title">
+                            Também pode interessar-lhe
+                        </h2>
+                        <p class="sa-section__lead">Outros serviços da mesma categoria.</p></header>
+                    <div class="sa-bento sa-bento--services" role="list"><article class="sa-bento__item sa-bento__item--service" role="listitem" data-reveal style="--dossier-accent: #e85d75;"><a class="sa-bento__overlay" href="{{BASE}}servicos/loja-online" aria-label="Ver detalhes de Loja online"></a>
+
+                                <div class="sa-bento__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="2" y1="12" x2="22" y2="12"></line>
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg></div>
+
+                                <span class="sa-card-tag">Presença Web</span>
+
+                                <h3 class="sa-bento__title">Loja online</h3>
+
+                                <p class="sa-bento__summary">Loja online com catálogo, carrinho e pagamentos.</p>
+
+                                <div class="sa-bento__foot"><span class="sa-bento__price">Sob consulta</span>
+                                    <span class="sa-bento__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></article><article class="sa-bento__item sa-bento__item--service" role="listitem" data-reveal style="--dossier-accent: #e85d75;"><a class="sa-bento__overlay" href="{{BASE}}servicos/manutencao-de-website" aria-label="Ver detalhes de Manutenção de website"></a>
+
+                                <div class="sa-bento__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="2" y1="12" x2="22" y2="12"></line>
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg></div>
+
+                                <span class="sa-card-tag">Presença Web</span>
+
+                                <h3 class="sa-bento__title">Manutenção de website</h3>
+
+                                <p class="sa-bento__summary">Atualizações, cópias de segurança e pequenas alterações.</p>
+
+                                <div class="sa-bento__foot"><span class="sa-bento__price">Desde 25 €</span>
+                                    <span class="sa-bento__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></article></div></div></section><section class="sa-section sa-section--faq-teaser" aria-labelledby="faq-servico-titulo"><div class="sa-container"><header class="sa-section__head" data-reveal style="text-align: center; max-width: none;"><h2 id="faq-servico-titulo" class="sa-section__title">Ainda com dúvidas sobre este serviço?</h2>
+                    <p class="sa-section__lead">Consulte as perguntas mais frequentes.</p></header>
+                <div class="sa-faq-teaser__actions" data-reveal style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;"><a class="sa-btn sa-btn-primary" href="{{BASE}}faq" style="margin-top: 1rem;">
+                        Ver todas as perguntas frequentes
+                    </a></div></div></section>
+
+        
+        <section class="sa-section sa-section--cta" aria-labelledby="cta-servico-titulo"><div class="sa-container"><div class="sa-cta" data-reveal><div class="sa-cta__content"><h2 id="cta-servico-titulo" class="sa-cta__title">Pronto para contratar este serviço?</h2>
+                        <p class="sa-cta__text">
+                            Envie-nos um email e descreva o que precisa. Depois de analisar o
+                            pedido, enviamos uma proposta com descrição, preço e validade.
+                        </p></div>
+                    <div class="sa-cta__actions"><a class="sa-btn sa-btn-primary sa-btn-lg" href="mailto:{{CONTACT_EMAIL}}?subject=Pedido%20de%20servi%C3%A7o"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle></svg>
+                            Pedir este serviço
+                        </a>
+                        <a class="sa-btn sa-btn-ghost sa-btn-lg" href="{{BASE}}servicos">Ver todos os serviços</a></div></div></div></section></div></main>
+
+    <footer class="sa-footer"><div class="sa-container sa-footer__inner"><div class="sa-footer__brand"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="142" height="32" loading="lazy" decoding="async" />
+            <p>Assistência técnica, presença web e acompanhamento contínuo.</p></div>
+        <div class="sa-footer__cols"><div><h2>Navegação</h2>
+                <a href="{{BASE}}">Início</a>
+                <a href="{{BASE}}servicos">Serviços</a>
+                
+                <a href="{{BASE}}historia">História</a>
+                <a href="{{BASE}}faq">FAQ</a>
+                <a href="{{BASE}}contactos">Contactos</a></div>
+            <div><h2>Legal</h2>
+                <a href="{{BASE}}privacidade">Privacidade</a></div></div></div>
+    <div class="sa-container sa-footer__bottom">
+        © 2026 S&A Soluções Informáticas.
+    </div></footer></div>
+        <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/landing.js"></script></body></html>

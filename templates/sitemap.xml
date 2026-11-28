@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{SITE_URL}}</loc></url>
+  <url><loc>{{SITE_URL}}servicos/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/plano-de-acompanhamento-essencial/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/plano-de-acompanhamento-avancado/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/diagnostico-e-reparacao-de-computadores/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/instalacao-e-configuracao-de-equipamentos/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/recuperacao-de-dados/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/criacao-de-website-profissional/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/loja-online/</loc></url>
+  <url><loc>{{SITE_URL}}servicos/manutencao-de-website/</loc></url>
+  <url><loc>{{SITE_URL}}historia/</loc></url>
+  <url><loc>{{SITE_URL}}faq/</loc></url>
+  <url><loc>{{SITE_URL}}contactos/</loc></url>
+  <url><loc>{{SITE_URL}}privacidade/</loc></url>
+</urlset>
