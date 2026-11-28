@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/S-A_SolucoesInformaticas/">
+    <script>
+        // Aplica o tema guardado antes do primeiro paint (sem flash).
+        // Ordem: cookie (SSR) -> localStorage -> preferência do sistema.
+        (function () {
+            try {
+                var cookie = document.cookie.match(/(?:^|;\s*)sa-theme=(light|dark)/);
+                var theme = cookie ? cookie[1] : localStorage.getItem('sa-theme');
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                        ? 'light'
+                        : 'dark';
+                }
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+            } catch (e) { /* sem JS/cookies, fica o tema escuro por omissão */ }
+        })();
+    </script>
+    
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="SASolucoes.Web.styles.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <title>Privacidade — S&A Soluções Informáticas</title><meta name="description" content="Como a S&amp;A Soluções Informáticas trata os seus dados pessoais, com retenção de 24 meses e direitos RGPD." /><link rel="canonical" href="https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/privacidade" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="S&A Soluções Informáticas">
+    <meta property="og:title" content="Privacidade — S&amp;A Soluções Informáticas" />
+    <meta property="og:url" content="https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/privacidade" />
+    <meta property="og:locale" content="pt_PT"><meta property="og:description" content="Como a S&amp;A Soluções Informáticas trata os seus dados pessoais, com retenção de 24 meses e direitos RGPD." /></head>
+
+<body>
+
+<div class="sa-site"><a class="sa-skip" href="#conteudo">Saltar para o conteúdo principal</a>
+    <div class="sa-bg-mesh" aria-hidden="true"></div>
+    <canvas id="sa-bg-canvas" aria-hidden="true"></canvas>
+
+    <header><nav class="sa-nav" aria-label="Navegação principal"><div class="sa-container sa-nav__inner"><a class="sa-brand" href="/S-A_SolucoesInformaticas/"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="160" height="36" /></a>
+
+            <button class="sa-nav__toggle" type="button" aria-expanded="false" aria-controls="sa-nav-links" aria-label="Abrir menu de navegação"><span></span>
+                <span></span>
+                <span></span></button>
+
+            <div class="sa-nav__links" id="sa-nav-links"><a href="/S-A_SolucoesInformaticas/" class="sa-nav__link">Início</a>
+                <a href="/S-A_SolucoesInformaticas/servicos/" class="sa-nav__link">Serviços</a>
+                
+                <a href="/S-A_SolucoesInformaticas/historia/" class="sa-nav__link">História</a>
+                <a href="/S-A_SolucoesInformaticas/faq/" class="sa-nav__link">FAQ</a>
+                <a href="/S-A_SolucoesInformaticas/contactos/" class="sa-nav__link">Contactos</a>
+
+                <button type="button" class="sa-theme-toggle" data-theme-toggle aria-label="Alternar entre tema claro e escuro" aria-pressed="false" title="Alternar tema"><svg class="sa-theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="sa-theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button><a class="sa-btn sa-btn-primary sa-btn-sm" href="mailto:sasolucoesinformaticas@gmail.com?subject=Contacto">Contactar</a></div></div></nav></header>
+
+    <main id="conteudo"><div class="container py-4 py-lg-5"><div class="row justify-content-center"><div class="col-lg-8"><article class="sasolucoes-card card p-4 p-lg-5" data-reveal><h1 class="mb-4">Privacidade</h1><p>Este site é informativo: não tem formulários, contas de utilizador nem base de dados. Ao enviar-nos um email, os dados que nos facultar — nome, email, telefone e o conteúdo do pedido — são usados apenas para responder e gerir o serviço solicitado.</p><p>Não recolhemos dados de navegação para publicidade nem partilhamos os seus dados com terceiros, exceto quando necessário para prestar o serviço e com o seu conhecimento.</p><p>Conservamos a correspondência apenas durante o período necessário ao pedido e às obrigações legais aplicáveis. Pode a qualquer momento pedir uma cópia ou a eliminação dos seus dados, escrevendo para <a href="mailto:sasolucoesinformaticas@gmail.com">sasolucoesinformaticas@gmail.com</a>.</p><p>(Texto provisório, sujeito a revisão jurídica.)</p></article></div></div></div>
+
+<div class="container pb-4 pb-lg-5" data-reveal><div class="row justify-content-center"><div class="col-lg-8"><section class="sasolucoes-card card p-4 p-lg-5" aria-labelledby="finalidades-consentimento"><h2 id="finalidades-consentimento" class="h4 mb-3">
+                    Finalidades do tratamento
+                </h2>
+                <p class="text-body-secondary">
+                    Quando nos escreve, tratamos os seus dados apenas para as finalidades abaixo.
+                </p>
+                <dl class="row mb-0"><dt class="col-12 col-sm-4">Responder ao pedido</dt>
+                        <dd class="col-12 col-sm-8">Analisar o pedido, preparar uma proposta e responder por email.</dd><dt class="col-12 col-sm-4">Prestação do serviço</dt>
+                        <dd class="col-12 col-sm-8">Gerir a execução do trabalho contratado e o contacto associado.</dd></dl></section></div></div></div></main>
+
+    <footer class="sa-footer"><div class="sa-container sa-footer__inner"><div class="sa-footer__brand"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="142" height="32" loading="lazy" decoding="async" />
+            <p>Assistência técnica, presença web e acompanhamento contínuo.</p></div>
+        <div class="sa-footer__cols"><div><h2>Navegação</h2>
+                <a href="/S-A_SolucoesInformaticas/">Início</a>
+                <a href="/S-A_SolucoesInformaticas/servicos/">Serviços</a>
+                
+                <a href="/S-A_SolucoesInformaticas/historia/">História</a>
+                <a href="/S-A_SolucoesInformaticas/faq/">FAQ</a>
+                <a href="/S-A_SolucoesInformaticas/contactos/">Contactos</a></div>
+            <div><h2>Legal</h2>
+                <a href="/S-A_SolucoesInformaticas/privacidade/">Privacidade</a></div></div></div>
+    <div class="sa-container sa-footer__bottom">
+        © 2026 S&A Soluções Informáticas.
+    </div></footer></div>
+        <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/landing.js"></script></body></html>

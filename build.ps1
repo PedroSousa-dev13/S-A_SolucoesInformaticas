@@ -12,6 +12,8 @@ $assets = Join-Path $PSScriptRoot 'assets'
 if (-not (Test-Path $templates)) { throw "Falta $templates" }
 if (-not (Test-Path $assets)) { throw "Falta $assets" }
 
+# Limpa e recria dist/
+if (Test-Path $dist) { Remove-Item -Path $dist -Recurse -Force }
 New-Item -Path $dist -ItemType Directory -Force | Out-Null
 
 # Assets (CSS, JS, imagens, Bootstrap) - sem dependencia de .NET.
@@ -41,5 +43,9 @@ Get-ChildItem -Path $templates -Recurse -File | ForEach-Object {
 
 New-Item -Path (Join-Path $dist '.nojekyll') -ItemType File -Force | Out-Null
 
-Write-Host "Site estatico gerado em $dist ($count paginas)."
+# Publica tambem na raiz do repositorio, para o GitHub Pages (Deploy from a branch
+# -> main -> / (root)) funcionar sem configuracao adicional.
+Get-ChildItem -Path $dist -Force | Copy-Item -Destination $PSScriptRoot -Recurse -Force
+
+Write-Host "Site estatico gerado em $dist ($count paginas) e copiado para a raiz."
 Write-Host "Base: $($cfg.base) | Contacto: $($cfg.contactEmail)"

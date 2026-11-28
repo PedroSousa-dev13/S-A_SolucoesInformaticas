@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/S-A_SolucoesInformaticas/">
+    <script>
+        // Aplica o tema guardado antes do primeiro paint (sem flash).
+        // Ordem: cookie (SSR) -> localStorage -> preferência do sistema.
+        (function () {
+            try {
+                var cookie = document.cookie.match(/(?:^|;\s*)sa-theme=(light|dark)/);
+                var theme = cookie ? cookie[1] : localStorage.getItem('sa-theme');
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                        ? 'light'
+                        : 'dark';
+                }
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+            } catch (e) { /* sem JS/cookies, fica o tema escuro por omissão */ }
+        })();
+    </script>
+    
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="SASolucoes.Web.styles.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <title>Assistência técnica, web e acompanhamento — S&A Soluções Informáticas</title><meta name="description" content="O SASolucoes apoia empresas e particulares na assistência técnica, presença web e acompanhamento contínuo, com propostas claras e contacto direto." /><link rel="canonical" href="https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="S&A Soluções Informáticas">
+    <meta property="og:title" content="Assistência técnica, web e acompanhamento — S&amp;A Soluções Informáticas" />
+    <meta property="og:url" content="https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/" />
+    <meta property="og:locale" content="pt_PT"><meta property="og:description" content="O SASolucoes apoia empresas e particulares na assistência técnica, presença web e acompanhamento contínuo, com propostas claras e contacto direto." /></head>
+
+<body>
+
+<div class="sa-site"><a class="sa-skip" href="#conteudo">Saltar para o conteúdo principal</a>
+    <div class="sa-bg-mesh" aria-hidden="true"></div>
+    <canvas id="sa-bg-canvas" aria-hidden="true"></canvas>
+
+    <header><nav class="sa-nav" aria-label="Navegação principal"><div class="sa-container sa-nav__inner"><a class="sa-brand" href="/S-A_SolucoesInformaticas/"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="160" height="36" /></a>
+
+            <button class="sa-nav__toggle" type="button" aria-expanded="false" aria-controls="sa-nav-links" aria-label="Abrir menu de navegação"><span></span>
+                <span></span>
+                <span></span></button>
+
+            <div class="sa-nav__links" id="sa-nav-links"><a href="/S-A_SolucoesInformaticas/" class="sa-nav__link active" aria-current="page">Início</a>
+                <a href="/S-A_SolucoesInformaticas/servicos/" class="sa-nav__link">Serviços</a>
+                
+                <a href="/S-A_SolucoesInformaticas/historia/" class="sa-nav__link">História</a>
+                <a href="/S-A_SolucoesInformaticas/faq/" class="sa-nav__link">FAQ</a>
+                <a href="/S-A_SolucoesInformaticas/contactos/" class="sa-nav__link">Contactos</a>
+
+                <button type="button" class="sa-theme-toggle" data-theme-toggle aria-label="Alternar entre tema claro e escuro" aria-pressed="false" title="Alternar tema"><svg class="sa-theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="sa-theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button><a class="sa-btn sa-btn-primary sa-btn-sm" href="mailto:sasolucoesinformaticas@gmail.com?subject=Contacto">Contactar</a></div></div></nav></header>
+
+    <main id="conteudo">
+
+<section class="sa-hero"><div class="sa-hero__grid"><div class="sa-hero__copy"><span class="sa-eyebrow"><span class="sa-eyebrow__dot" aria-hidden="true"></span>
+                <span class="sa-rotating-label"><span>Assistência técnica</span>
+                    <span>Presença web</span>
+                    <span>Acompanhamento</span></span></span>
+
+            <h1 class="sa-hero__title">
+                Tecnologia que <span class="sa-hero__accent">trabalha por si.</span></h1>
+
+            <p class="sa-hero__lead">
+                Suporte técnico, presença digital e acompanhamento contínuo para empresas
+                e particulares. Rápido, claro e sem surpresas.
+            </p>
+
+            <div class="sa-hero__actions"><a class="sa-btn sa-btn-primary" href="/S-A_SolucoesInformaticas/servicos/">Ver serviços</a>
+                <a class="sa-btn sa-btn-ghost" href="/S-A_SolucoesInformaticas/contactos/">Pedir orçamento</a></div></div>
+
+        <div class="sa-hero__visual"><div class="sa-hero__orb" aria-hidden="true"></div>
+            <div class="sa-hero__card"><div class="sa-hero__card-top"><p class="sa-hero__card-kicker"><span class="sa-pulse-dot" aria-hidden="true"></span>Em destaque</p><div class="sa-hero__card-dots" aria-label="Destaques em rotação"><button type="button" data-index="0" class="is-active" aria-current="true" aria-label="Mostrar destaque 1: Criação de website profissional"></button><button type="button" data-index="1" aria-label="Mostrar destaque 2: Diagnóstico e reparação de computadores"></button><button type="button" data-index="2" aria-label="Mostrar destaque 3: Plano de acompanhamento essencial"></button><button type="button" data-index="3" aria-label="Mostrar destaque 4: Instalação e configuração de equipamentos"></button></div></div>
+                <div class="sa-hero__highlight-face"><p class="sa-hero__card-title" id="sa-hero-highlight-title" aria-live="polite">Criação de website profissional</p>
+                    <p class="sa-hero__card-text" id="sa-hero-highlight-text" aria-live="polite">Website responsivo, rápido e fácil de atualizar.</p></div>
+                <div class="sa-hero__card-stats"><div><span><span data-count="24">24</span>h</span><small>Resposta</small></div>
+                    <div><span>1:1</span><small>Atendimento direto</small></div>
+                    <div><span class="sa-hero__card-stat-value"><span class="sa-infinity" aria-hidden="true"><svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></span></span><small>Acompanhamento</small></div></div><div class="sa-hero__card-progress" aria-hidden="true"><span></span></div></div></div></div>
+    <script type="application/json" id="sa-hero-highlights">[{"title":"Cria\u00E7\u00E3o de website profissional","text":"Website responsivo, r\u00E1pido e f\u00E1cil de atualizar."},{"title":"Diagn\u00F3stico e repara\u00E7\u00E3o de computadores","text":"Diagn\u00F3stico completo e repara\u00E7\u00E3o de port\u00E1teis e desktops."},{"title":"Plano de acompanhamento essencial","text":"Suporte mensal com resposta em dia \u00FAtil."},{"title":"Instala\u00E7\u00E3o e configura\u00E7\u00E3o de equipamentos","text":"Instala\u00E7\u00E3o, atualiza\u00E7\u00E3o e configura\u00E7\u00E3o de equipamentos novos."}]</script></section>
+
+<section class="sa-hero-acompanhamento"><div class="sa-container"><div class="sa-hero-acompanhamento__card"><p class="sa-hero-acompanhamento__kicker">Acompanhamento contínuo</p>
+            <h2 class="sa-hero-acompanhamento__title">
+                Valorizamos o acompanhamento contínuo
+            </h2>
+            <p class="sa-hero-acompanhamento__text">
+                Com um melhor acompanhamento, os resultados são sempre mais satisfatórios e melhores.
+                Por isso estamos ao seu lado em cada passo, com suporte próximo e respostas claras.
+            </p>
+            <a class="sa-btn sa-btn-primary" href="/S-A_SolucoesInformaticas/contactos/">Pedir acompanhamento</a></div></div></section>
+
+<div class="sa-marquee" aria-hidden="true"><div class="sa-marquee__track"><span>S&A Soluções Informáticas</span><span>·</span>
+        <span>Assistência técnica</span><span>·</span>
+        <span>Presença web</span><span>·</span>
+        <span>Acompanhamento contínuo</span><span>·</span>
+        <span>S&A Soluções Informáticas</span><span>·</span>
+        <span>Assistência técnica</span><span>·</span>
+        <span>Presença web</span><span>·</span>
+        <span>Acompanhamento contínuo</span><span>·</span></div></div>
+
+<section id="servicos" class="sa-section" data-reveal><div class="sa-container"><header class="sa-section__head"><span class="sa-eyebrow">Catálogo</span>
+            <h2 class="sa-section__title">Serviços</h2>
+            <p class="sa-section__lead">Soluções pensadas para o seu dia a dia digital.</p></header><div class="sa-bento"><a class="sa-bento__item sa-bento__item--wide" href="/S-A_SolucoesInformaticas/servicos/criacao-de-website-profissional/" data-reveal><span class="sa-bento__icon" aria-hidden="true">C</span>
+                        <span class="sa-card-tag">Presença Web</span>
+                        <h3>Criação de website profissional</h3>
+                        <p>Website responsivo, rápido e fácil de atualizar.</p>
+                        <span class="sa-bento__foot"><span class="sa-bento__price">Desde 450 €</span>
+                            <span class="sa-bento__arrow" aria-hidden="true">→</span></span></a><a class="sa-bento__item " href="/S-A_SolucoesInformaticas/servicos/diagnostico-e-reparacao-de-computadores/" data-reveal><span class="sa-bento__icon" aria-hidden="true">D</span>
+                        <span class="sa-card-tag">Assistência Técnica</span>
+                        <h3>Diagnóstico e reparação de computadores</h3>
+                        <p>Diagnóstico completo e reparação de portáteis e desktops.</p>
+                        <span class="sa-bento__foot"><span class="sa-bento__price">Desde 35 €</span>
+                            <span class="sa-bento__arrow" aria-hidden="true">→</span></span></a><a class="sa-bento__item " href="/S-A_SolucoesInformaticas/servicos/plano-de-acompanhamento-essencial/" data-reveal><span class="sa-bento__icon" aria-hidden="true">P</span>
+                        <span class="sa-card-tag">Acompanhamento</span>
+                        <h3>Plano de acompanhamento essencial</h3>
+                        <p>Suporte mensal com resposta em dia útil.</p>
+                        <span class="sa-bento__foot"><span class="sa-bento__price">Desde 30 €</span>
+                            <span class="sa-bento__arrow" aria-hidden="true">→</span></span></a><a class="sa-bento__item sa-bento__item--wide" href="/S-A_SolucoesInformaticas/servicos/instalacao-e-configuracao-de-equipamentos/" data-reveal><span class="sa-bento__icon" aria-hidden="true">I</span>
+                        <span class="sa-card-tag">Assistência Técnica</span>
+                        <h3>Instalação e configuração de equipamentos</h3>
+                        <p>Instalação, atualização e configuração de equipamentos novos.</p>
+                        <span class="sa-bento__foot"><span class="sa-bento__price">Desde 45 €</span>
+                            <span class="sa-bento__arrow" aria-hidden="true">→</span></span></a></div><p class="mt-4 mb-0"><a class="sa-btn sa-btn-ghost" href="/S-A_SolucoesInformaticas/servicos/">Ver catálogo completo</a></p></div></section>
+
+<section id="processo" class="sa-section sa-section--alt" data-reveal><div class="sa-container"><header class="sa-section__head"><span class="sa-eyebrow">Como trabalhamos</span>
+            <h2 class="sa-section__title">Processo simples</h2></header>
+
+        <ol class="sa-process"><li class="sa-process__step" data-reveal><a class="sa-process__step__overlay" href="/S-A_SolucoesInformaticas/processo/diagnostico/" aria-label="Ver detalhes do passo 1: Conte-nos o que se passa"></a>
+                <span class="sa-process__bg" aria-hidden="true">resposta &lt; 24h</span>
+                <h3>Conte-nos o que se passa</h3>
+                <p>Mande uma mensagem, uma foto ou um link. Respondemos em menos de 24h com perguntas certas — não com formulários intermináveis.</p>
+                <span class="sa-process__chip">Entregável: diagnóstico inicial</span>
+                <div class="sa-process__glow" aria-hidden="true"></div></li>
+            <li class="sa-process__step" data-reveal><a class="sa-process__step__overlay" href="/S-A_SolucoesInformaticas/processo/proposta/" aria-label="Ver detalhes do passo 2: Preço claro, sem surpresas"></a>
+                <span class="sa-process__bg" aria-hidden="true">proposta em 48h</span>
+                <h3>Preço claro, sem surpresas</h3>
+                <p>Enviamos uma proposta com escopo, prazo e preço fechado. Se não fizer sentido para si, dizemo-lo — sem pressão de vendas.</p>
+                <span class="sa-process__chip">Entregável: orçamento fechado</span>
+                <div class="sa-process__glow" aria-hidden="true"></div></li>
+            <li class="sa-process__step" data-reveal><a class="sa-process__step__overlay" href="/S-A_SolucoesInformaticas/processo/execucao/" aria-label="Ver detalhes do passo 3: Mãos à obra, com rigor"></a>
+                <span class="sa-process__bg" aria-hidden="true">marcos semanais</span>
+                <h3>Mãos à obra, com rigor</h3>
+                <p>Executamos com comunicação a cada marco. Sem desaparecer a meio do projeto nem cobrar por cada telefonema.</p>
+                <span class="sa-process__chip">Entregável: solução em produção</span>
+                <div class="sa-process__glow" aria-hidden="true"></div></li>
+            <li class="sa-process__step" data-reveal><a class="sa-process__step__overlay" href="/S-A_SolucoesInformaticas/processo/acompanhamento/" aria-label="Ver detalhes do passo 4: Não desaparecemos depois"></a>
+                <span class="sa-process__bg" aria-hidden="true">acompanhamento contínuo</span>
+                <h3>Não desaparecemos depois</h3>
+                <p>Comunicação contínua: respostas rápidas, atualizações por email e suporte quando precisar. Sem portais nem contas — apenas contacto direto.</p>
+                <span class="sa-process__chip">Entregável: site + suporte</span>
+                <div class="sa-process__glow" aria-hidden="true"></div></li></ol></div></section>
+
+<section id="sobre" class="sa-section" data-reveal><div class="sa-container sa-about"><div class="sa-about__content" data-reveal><span class="sa-eyebrow"><span class="sa-eyebrow__dot" aria-hidden="true"></span>Sobre</span>
+            <h2 class="sa-section__title">Quem somos</h2>
+            <p class="sa-about__text">
+                A S&A Soluções Informáticas nasceu de uma convicção simples: a tecnologia
+                deve servir as pessoas e as empresas, não o contrário. Atuamos em três
+                pilares: assistência técnica especializada, presença web (websites e lojas
+                online) e acompanhamento contínuo com planos estruturados e contacto
+                direto e transparente.
+            </p>
+            <ul class="sa-about__pillars"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    Assistência técnica
+                </li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    Presença web
+                </li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    Acompanhamento
+                </li></ul>
+            <div class="sa-about__actions"><a class="sa-btn sa-btn-primary" href="/S-A_SolucoesInformaticas/historia/">Conhecer a nossa história <span class="sa-btn__arrow" aria-hidden="true">→</span></a></div></div>
+        <aside class="sa-about__panel" data-reveal aria-label="Por que trabalhar connosco"><p class="sa-about__panel-kicker"><span class="sa-pulse-dot" aria-hidden="true"></span>Ainda no início — e é a sua vez</p>
+            <div class="sa-about__stats"><div class="sa-stat"><div class="sa-stat__value">1:1</div>
+                    <span class="sa-stat__label">Atendimento direto</span></div>
+                <div class="sa-stat"><div class="sa-stat__value">24h</div>
+                    <span class="sa-stat__label">Resposta em dia útil</span></div>
+                <div class="sa-stat"><div class="sa-stat__value">∞</div>
+                    <span class="sa-stat__label">Acompanhamento contínuo</span></div></div>
+            <p class="sa-about__panel-note">
+                Ainda não temos uma lista impressionante de clientes — temos tempo e
+                atenção para dar a cada um. Seja dos primeiros a trabalhar connosco.
+            </p></aside></div></section>
+
+<section id="contactos" class="sa-section" data-reveal><div class="sa-container"><div class="sa-cta" data-reveal><div class="sa-cta__content"><span class="sa-eyebrow"><span class="sa-eyebrow__dot" aria-hidden="true"></span>Próximo passo</span>
+                <h2 class="sa-cta__title">Vamos conversar?</h2>
+                <p class="sa-cta__text">
+                    Envie-nos um email com o seu pedido. O primeiro passo
+                    é uma conversa — não um contrato.
+                </p>
+                <ul class="sa-cta__chips"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        Resposta &lt; 24h
+                    </li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        Sem compromisso
+                    </li></ul></div>
+            <div class="sa-cta__actions"><a class="sa-btn sa-btn-primary sa-btn-lg" href="/S-A_SolucoesInformaticas/contactos/">Contactos <span class="sa-btn__arrow" aria-hidden="true">→</span></a></div></div></div></section></main>
+
+    <footer class="sa-footer"><div class="sa-container sa-footer__inner"><div class="sa-footer__brand"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="142" height="32" loading="lazy" decoding="async" />
+            <p>Assistência técnica, presença web e acompanhamento contínuo.</p></div>
+        <div class="sa-footer__cols"><div><h2>Navegação</h2>
+                <a href="/S-A_SolucoesInformaticas/">Início</a>
+                <a href="/S-A_SolucoesInformaticas/servicos/">Serviços</a>
+                
+                <a href="/S-A_SolucoesInformaticas/historia/">História</a>
+                <a href="/S-A_SolucoesInformaticas/faq/">FAQ</a>
+                <a href="/S-A_SolucoesInformaticas/contactos/">Contactos</a></div>
+            <div><h2>Legal</h2>
+                <a href="/S-A_SolucoesInformaticas/privacidade/">Privacidade</a></div></div></div>
+    <div class="sa-container sa-footer__bottom">
+        © 2026 S&A Soluções Informáticas.
+    </div></footer></div>
+        <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/landing.js"></script></body></html>

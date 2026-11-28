@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/sitemap.xml

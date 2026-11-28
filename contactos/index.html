@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/S-A_SolucoesInformaticas/">
+    <script>
+        // Aplica o tema guardado antes do primeiro paint (sem flash).
+        // Ordem: cookie (SSR) -> localStorage -> preferência do sistema.
+        (function () {
+            try {
+                var cookie = document.cookie.match(/(?:^|;\s*)sa-theme=(light|dark)/);
+                var theme = cookie ? cookie[1] : localStorage.getItem('sa-theme');
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                        ? 'light'
+                        : 'dark';
+                }
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+            } catch (e) { /* sem JS/cookies, fica o tema escuro por omissão */ }
+        })();
+    </script>
+    
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="SASolucoes.Web.styles.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <title>Contactos — S&A Soluções Informáticas</title><meta name="description" content="Como contactar a S&amp;A Soluções Informáticas. Fale connosco por email ou telefone. Respondemos a pedidos de serviços e orçamentos." /><link rel="canonical" href="https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/contactos" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="S&A Soluções Informáticas">
+    <meta property="og:title" content="Contactos — S&amp;A Soluções Informáticas" />
+    <meta property="og:url" content="https://pedrosousa-dev13.github.io/S-A_SolucoesInformaticas/contactos" />
+    <meta property="og:locale" content="pt_PT"><meta property="og:description" content="Como contactar a S&amp;A Soluções Informáticas. Fale connosco por email ou telefone. Respondemos a pedidos de serviços e orçamentos." /></head>
+
+<body>
+
+<div class="sa-site"><a class="sa-skip" href="#conteudo">Saltar para o conteúdo principal</a>
+    <div class="sa-bg-mesh" aria-hidden="true"></div>
+    <canvas id="sa-bg-canvas" aria-hidden="true"></canvas>
+
+    <header><nav class="sa-nav" aria-label="Navegação principal"><div class="sa-container sa-nav__inner"><a class="sa-brand" href="/S-A_SolucoesInformaticas/"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="160" height="36" /></a>
+
+            <button class="sa-nav__toggle" type="button" aria-expanded="false" aria-controls="sa-nav-links" aria-label="Abrir menu de navegação"><span></span>
+                <span></span>
+                <span></span></button>
+
+            <div class="sa-nav__links" id="sa-nav-links"><a href="/S-A_SolucoesInformaticas/" class="sa-nav__link">Início</a>
+                <a href="/S-A_SolucoesInformaticas/servicos/" class="sa-nav__link">Serviços</a>
+                
+                <a href="/S-A_SolucoesInformaticas/historia/" class="sa-nav__link">História</a>
+                <a href="/S-A_SolucoesInformaticas/faq/" class="sa-nav__link">FAQ</a>
+                <a href="/S-A_SolucoesInformaticas/contactos/" class="sa-nav__link active" aria-current="page">Contactos</a>
+
+                <button type="button" class="sa-theme-toggle" data-theme-toggle aria-label="Alternar entre tema claro e escuro" aria-pressed="false" title="Alternar tema"><svg class="sa-theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="sa-theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button><a class="sa-btn sa-btn-primary sa-btn-sm" href="mailto:sasolucoesinformaticas@gmail.com?subject=Contacto">Contactar</a></div></div></nav></header>
+
+    <main id="conteudo"><div class="container py-4 py-lg-5"><div class="row justify-content-center"><div class="col-lg-8"><article class="sasolucoes-card card p-4 p-lg-5" data-reveal><h1 class="mb-4">Contactos</h1><p>Conte-nos o que precisa. Respondemos por email, em português claro, com uma primeira estimativa e os próximos passos — sem compromisso.</p><p><strong>Horário:</strong> Segunda a sexta, 09:00–18:00 (Europa/Lisboa)</p></article></div></div></div>
+
+<div class="container pb-5" data-reveal><div class="row justify-content-center"><div class="col-lg-8"><div class="sasolucoes-card card p-4"><h2 class="h4 mb-2">Pedir um serviço</h2><p class="text-body-secondary mb-3">Envie um email com uma descrição breve do pedido, do equipamento ou do projeto. Respondemos por email, em dia útil.</p>
+                    <p class="mb-4"><strong>Email:</strong> <a href="mailto:sasolucoesinformaticas@gmail.com">sasolucoesinformaticas@gmail.com</a></p>
+                    <a class="btn btn-sasolucoes" href="mailto:sasolucoesinformaticas@gmail.com?subject=Pedido%20de%20servi%C3%A7o">Enviar pedido por email</a></div></div></div></div></main>
+
+    <footer class="sa-footer"><div class="sa-container sa-footer__inner"><div class="sa-footer__brand"><img src="img/logo.png" alt="S&amp;A Soluções Informáticas" width="142" height="32" loading="lazy" decoding="async" />
+            <p>Assistência técnica, presença web e acompanhamento contínuo.</p></div>
+        <div class="sa-footer__cols"><div><h2>Navegação</h2>
+                <a href="/S-A_SolucoesInformaticas/">Início</a>
+                <a href="/S-A_SolucoesInformaticas/servicos/">Serviços</a>
+                
+                <a href="/S-A_SolucoesInformaticas/historia/">História</a>
+                <a href="/S-A_SolucoesInformaticas/faq/">FAQ</a>
+                <a href="/S-A_SolucoesInformaticas/contactos/">Contactos</a></div>
+            <div><h2>Legal</h2>
+                <a href="/S-A_SolucoesInformaticas/privacidade/">Privacidade</a></div></div></div>
+    <div class="sa-container sa-footer__bottom">
+        © 2026 S&A Soluções Informáticas.
+    </div></footer></div>
+        <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/landing.js"></script></body></html>
