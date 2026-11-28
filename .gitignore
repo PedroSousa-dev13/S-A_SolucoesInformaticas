@@ -1,0 +1,6 @@
+# Site gerado
+dist/
+
+# Editor
+.vs/
+.idea/
